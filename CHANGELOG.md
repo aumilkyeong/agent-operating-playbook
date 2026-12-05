@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-05
+
 ### Added
 - **지연 로딩 스킬 (`skills/`)**
   - [skills/validated-scaling-audit/SKILL.md](./skills/validated-scaling-audit/SKILL.md): 제약 3분류 진단, 위험도×검증 가능성 위임 분류, 학습용 구현 기본 폐기 규율, 3대 확장 신호(되돌림률·결정 지연·제때 폐기율) 및 실패 경계 기록 감사 파일럿 스킬
