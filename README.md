@@ -30,9 +30,9 @@
 
 | `templates/AGENTS.md` 섹션 | 대응 원리 | 3계층 배치 기준 | 핵심 ADR |
 | --- | --- | --- | --- |
-| [1. 독립 검증 우선](./templates/AGENTS.md) | [원리 1](./docs/principles.md#1-생성이-아닌-독립-검증-설계가-위임의-한계를-결정한다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md) |
-| [2. 격리 실행과 루프 제어](./templates/AGENTS.md) | [원리 2](./docs/principles.md#2-단일-컨텍스트의-장기-실행은-조기-종료와-목표-표류로-무너진다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md) |
-| [3. 컨텍스트 위생과 비례성](./templates/AGENTS.md) | [원리 3](./docs/principles.md#3-컨텍스트는-채울수록-강해지는-창고가-아니라-오염되는-희소-자원이다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md) |
+| [1. 독립 검증 우선](./templates/AGENTS.md) | [원리 1](./docs/principles.md#1-생성이-아닌-독립-검증-설계가-위임의-한계를-결정한다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md), [ADR-0004](./docs/decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md) |
+| [2. 격리 실행과 루프 제어](./templates/AGENTS.md) | [원리 2](./docs/principles.md#2-단일-컨텍스트의-장기-실행은-조기-종료와-목표-표류로-무너진다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0004](./docs/decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md) |
+| [3. 컨텍스트 위생과 비례성](./templates/AGENTS.md) | [원리 3](./docs/principles.md#3-컨텍스트는-채울수록-강해지는-창고가-아니라-오염되는-희소-자원이다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0004](./docs/decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md) |
 | [4. 1회 수정이 아닌 인프라 복리화](./templates/AGENTS.md) | [원리 4](./docs/principles.md#4-결과물pr이-아니라-에이전트의-루틴과-인프라를-고쳐야-복리가-난다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md) |
 | [5. 미지 정렬과 연산 배분](./templates/AGENTS.md) | [원리 5](./docs/principles.md#5-고연산-추론은-엣지케이스-누락을-줄일-뿐-잘못된-방향은-못-고친다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md) |
 
@@ -43,8 +43,8 @@
 모든 지침을 한 파일에 몰아넣지 않고, 역할에 따라 세 계층으로 분리합니다. 상세 기준은 [docs/placement-model.md](./docs/placement-model.md)에 정리되어 있습니다.
 
 - **Layer A — 루트 `AGENTS.md` (상시 판단 기준)**: 매 턴 행동 분기에 직접 쓰이는 짧고 고신호인 휴리스틱(`트리거 → 행동/에스컬레이션`). 엄격한 줄·바이트·토큰 예산 게이트로 관리합니다.
-- **Layer B — 결정론적 인프라 (Hooks · CI · Linter · Sandbox)**: 테스트·타입체크·속성 테스트, 포맷·린트, 시크릿 스캔, 샌드박스, 권한 분류기·Allowlist, 라이프사이클 훅, 예산 모니터링.
-- **Layer C — 지연 로딩 자산 (`skills/` · `docs/` · 하위 `AGENTS.md`)**: 도메인별 E2E 검증 절차, 진리표·리뷰 루브릭, 오케스트레이션 워크플로우, 검증 비례 확장 감사([validated-scaling-audit](./skills/validated-scaling-audit/SKILL.md)) 및 인터뷰·블라인드스팟 스킬, 하위 패키지 전용 지침.
+- **Layer B — 결정론적 인프라 (Hooks · CI · Linter · Sandbox)**: 테스트·타입체크·속성 테스트, 포맷·린트, 시크릿 스캔, 불변 평가·계약 보호 훅/CI, 샌드박스, 권한 분류기·Allowlist, 라이프사이클 훅·하드 타임아웃, 예산 모니터링.
+- **Layer C — 지연 로딩 자산 (`skills/` · `docs/` · 하위 `AGENTS.md`)**: 도메인별 E2E 검증 절차, 진리표·리뷰 루브릭, 오케스트레이션 워크플로우, 검증 비례 확장 감사([validated-scaling-audit](./skills/validated-scaling-audit/SKILL.md)), 불변 평가·유계 단조 실험 래칫([autonomous-experiment-loop](./skills/autonomous-experiment-loop/SKILL.md)) 및 인터뷰·블라인드스팟 스킬, 하위 패키지 전용 지침.
 
 ---
 
@@ -57,10 +57,11 @@
 | [docs/principles.md](./docs/principles.md) | 5대 범용 운영 원리 해설(근거·안티패턴·실전 적용 패턴) |
 | [docs/placement-model.md](./docs/placement-model.md) | 루트 `AGENTS.md` / 결정론적 인프라 / 지연 로딩 3계층 배치 기준 |
 | [docs/evolution-loop.md](./docs/evolution-loop.md) | Phase B 점진적 개선 루프(마찰→ADR→수정+가지치기→회귀→버저닝) |
-| [docs/decisions/README.md](./docs/decisions/README.md) | ADR 작성 규약 및 결정 인덱스 ([ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md)) |
+| [docs/decisions/README.md](./docs/decisions/README.md) | ADR 작성 규약 및 결정 인덱스 ([ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md), [ADR-0004](./docs/decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md)) |
 | [docs/sources/2026-12-howborisusesclaudecode.md](./docs/sources/2026-12-howborisusesclaudecode.md) | 외부 참고 출처 메타데이터·수집 시점·2차 큐레이션 한계 요약 |
 | [docs/sources/2026-12-addyosmani-ambition-bottleneck.md](./docs/sources/2026-12-addyosmani-ambition-bottleneck.md) | 외부 1차 에세이 메타데이터·확보 범위·반례 및 격차 추적표 |
-| [skills/README.md](./skills/README.md) | 지연 로딩 스킬 디렉터리 규약 및 스킬 목록 ([validated-scaling-audit](./skills/validated-scaling-audit/SKILL.md)) |
+| [docs/sources/2026-12-karpathy-autoresearch.md](./docs/sources/2026-12-karpathy-autoresearch.md) | 외부 1차 오픈소스 저장소 메타데이터·확보 범위·반례 및 격차 추적표 |
+| [skills/README.md](./skills/README.md) | 지연 로딩 스킬 디렉터리 규약 및 스킬 목록 ([validated-scaling-audit](./skills/validated-scaling-audit/SKILL.md), [autonomous-experiment-loop](./skills/autonomous-experiment-loop/SKILL.md)) |
 | [scripts/verify.py](./scripts/verify.py) | 예산·도구 중립성·상대 링크·민감정보·로컬 경로 결정론적 검증 게이트 |
 | [.github/workflows/verify.yml](./.github/workflows/verify.yml) | Push / Pull Request 자동 검증 CI 워크플로우 |
 | [CHANGELOG.md](./CHANGELOG.md) | 버전별 변경 이력 |
@@ -98,5 +99,5 @@ python3 scripts/verify.py
 
 ## 출처 및 라이선스
 
-- 외부 참고 출처 메타데이터와 원문 비복제 원칙은 [docs/sources/2026-12-howborisusesclaudecode.md](./docs/sources/2026-12-howborisusesclaudecode.md)와 [docs/sources/2026-12-addyosmani-ambition-bottleneck.md](./docs/sources/2026-12-addyosmani-ambition-bottleneck.md)에 기록되어 있습니다.
+- 외부 참고 출처 메타데이터와 원문 비복제 원칙은 [docs/sources/2026-12-howborisusesclaudecode.md](./docs/sources/2026-12-howborisusesclaudecode.md), [docs/sources/2026-12-addyosmani-ambition-bottleneck.md](./docs/sources/2026-12-addyosmani-ambition-bottleneck.md), [docs/sources/2026-12-karpathy-autoresearch.md](./docs/sources/2026-12-karpathy-autoresearch.md)에 기록되어 있습니다.
 - 이 저장소는 [MIT License](./LICENSE)로 배포됩니다.

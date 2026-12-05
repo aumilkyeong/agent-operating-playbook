@@ -28,7 +28,7 @@ skills/
 ```
 
 ### 작성 가드레일
-- **도구 중립성 강제**: 특정 벤더·모델·인물명·CLI 명령에 의존하지 않는 기능적 표현만 사용합니다([ADR-0002](../docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](../docs/decisions/0003-validated-scaling-and-frontier-calibration.md) — `scripts/verify.py` Gate 3 자동 검사 대상).
+- **도구 중립성 강제**: 특정 벤더·모델·인물명·출처 고유명사·CLI 명령에 의존하지 않는 기능적 표현만 사용합니다([ADR-0002](../docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](../docs/decisions/0003-validated-scaling-and-frontier-calibration.md), [ADR-0004](../docs/decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md) — `scripts/verify.py` Gate 3 자동 검사 대상).
 - **간결성 유지**: `SKILL.md` 본문에 방대한 예시를 몰아넣지 말고 `references/`로 분리합니다.
 - **검증 게이트 통과**: 스킬 추가 후 `python3 scripts/verify.py`를 실행해 도구 중립성, 상대 링크 무결성, 민감정보·로컬 경로 0건을 확인합니다.
 
@@ -36,11 +36,12 @@ skills/
 
 ## 제공 스킬 목록 (Active & Pilot Skills)
 
-> 원칙적으로 실전 2회 반복 마찰을 거쳐 스킬을 추가하되, [ADR-0003](../docs/decisions/0003-validated-scaling-and-frontier-calibration.md)에 따라 외부 1차 문헌에서 도출한 구조적 절차는 Layer C **파일럿(Pilot)**으로 선제 배치해 분기 가지치기 감사에서 실전 효용을 검증할 수 있습니다.
+> 원칙적으로 실전 2회 반복 마찰을 거쳐 스킬을 추가하되, [ADR-0003](../docs/decisions/0003-validated-scaling-and-frontier-calibration.md)·[ADR-0004](../docs/decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md)에 따라 외부 1차 문헌에서 도출한 구조적 절차는 Layer C **파일럿(Pilot)**으로 선제 배치해 분기 가지치기 감사에서 실전 효용을 검증할 수 있습니다.
 
 | 스킬 | 상태 | 경로 | 용도 |
 | --- | --- | --- | --- |
 | **Validated Scaling Audit** | Pilot (분기 가지치기 검증 대상) | [validated-scaling-audit/SKILL.md](./validated-scaling-audit/SKILL.md) | 제약 3분류 진단, 위험도×검증 가능성 분류, 학습용 실험 기본 폐기 규율, 3대 확장 신호 및 실패 경계 기록 감사 |
+| **Autonomous Experiment Loop** | Pilot (분기 가지치기 검증 대상) | [autonomous-experiment-loop/SKILL.md](./autonomous-experiment-loop/SKILL.md) | 불변 평가 계측기·최소 가변 표면 분리, 무변경 기준선 선측정, 출력 리다이렉션·롤백 독립 원장, 단순성 기준 기반 유계 단조 실험 래칫 |
 
 ---
 

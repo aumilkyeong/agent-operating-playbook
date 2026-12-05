@@ -33,10 +33,13 @@ REQUIRED_FILES = [
     "docs/decisions/0001-keep-agents-md-minimal.md",
     "docs/decisions/0002-tool-neutrality-and-adapters.md",
     "docs/decisions/0003-validated-scaling-and-frontier-calibration.md",
+    "docs/decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md",
     "docs/sources/2026-12-howborisusesclaudecode.md",
     "docs/sources/2026-12-addyosmani-ambition-bottleneck.md",
+    "docs/sources/2026-12-karpathy-autoresearch.md",
     "skills/README.md",
     "skills/validated-scaling-audit/SKILL.md",
+    "skills/autonomous-experiment-loop/SKILL.md",
     "scripts/verify.py",
     ".github/workflows/verify.yml",
 ]
@@ -57,9 +60,9 @@ NEUTRALITY_TARGET_FILES = [
 
 NEUTRALITY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
-        "vendor/model/person term",
+        "vendor/model/person/source term",
         re.compile(
-            r"\b(?:claude|codex|opus|fable|sonnet|gemini|anthropic|boris|cherny|addy|osmani|addyosmani)\b",
+            r"\b(?:claude|codex|opus|fable|sonnet|gemini|anthropic|boris|cherny|addy|osmani|addyosmani|karpathy|autoresearch|nanochat)\b",
             re.IGNORECASE,
         ),
     ),

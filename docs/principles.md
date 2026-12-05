@@ -9,9 +9,9 @@
 
 | 원리 | `templates/AGENTS.md` 대응 섹션 | 주요 배치 계층 | 관련 결정 및 절차 |
 | --- | --- | --- | --- |
-| 원리 1 | `## 1. 독립 검증 우선` | A(판단) · B(테스트/CI) · C(E2E/진리표·확장 감사 스킬) | [ADR-0001](./decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./decisions/0003-validated-scaling-and-frontier-calibration.md) |
-| 원리 2 | `## 2. 격리 실행과 루프 제어` | A(위임/종료 판단) · B(샌드박스/훅/분류기) · C(작업 계약/워크플로우) | [templates/task-contract.md](../templates/task-contract.md), [ADR-0001](./decisions/0001-keep-agents-md-minimal.md) |
-| 원리 3 | `## 3. 컨텍스트 위생과 비례성` | A(최소 상시 규칙) · B(예산 게이트) · C(점진적 로딩) | [ADR-0001](./decisions/0001-keep-agents-md-minimal.md), [placement-model.md](./placement-model.md) |
+| 원리 1 | `## 1. 독립 검증 우선` | A(판단) · B(테스트/불변 경계 CI) · C(E2E/진리표·확장 감사·실험 루프 스킬) | [ADR-0001](./decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./decisions/0003-validated-scaling-and-frontier-calibration.md), [ADR-0004](./decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md) |
+| 원리 2 | `## 2. 격리 실행과 루프 제어` | A(위임/종료 판단) · B(샌드박스/훅/타임아웃·분류기) · C(작업 계약/실험 래칫 스킬) | [templates/task-contract.md](../templates/task-contract.md), [ADR-0001](./decisions/0001-keep-agents-md-minimal.md), [ADR-0004](./decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md) |
+| 원리 3 | `## 3. 컨텍스트 위생과 비례성` | A(최소 상시 규칙) · B(예산·요약 출력 게이트) · C(점진적 로딩·실험 원장/단순성) | [ADR-0001](./decisions/0001-keep-agents-md-minimal.md), [placement-model.md](./placement-model.md), [ADR-0004](./decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md) |
 | 원리 4 | `## 4. 1회 수정이 아닌 인프라 복리화` | A(환류·가지치기) · B(린트/검증 스크립트) · C(스킬/ADR/실패 경계) | [evolution-loop.md](./evolution-loop.md), [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./decisions/0003-validated-scaling-and-frontier-calibration.md) |
 | 원리 5 | `## 5. 미지 정렬과 연산 배분` | A(미지 해명/보고) · C(인터뷰·확장 감사 스킬/작업 계약) | [templates/task-contract.md](../templates/task-contract.md), [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./decisions/0003-validated-scaling-and-frontier-calibration.md) |
 
@@ -42,6 +42,7 @@
 - **독립 검증 패스**: 비자명한 구현이 끝나면 작성 컨텍스트와 분리된 검증 워커나 별도 리뷰 루브릭으로 요구사항 대비 누락·부작용을 점검합니다.
 - **위험도 × 검증 가능성 분류(Risk × Verifiability Triage)**: 백로그를 우선순위뿐 아니라 위험도와 자동 검증 가능성으로 분류해, 저위험·고검증 반복 항목은 자동 검증 루틴으로 넘기고 사람은 소수의 고위험·저검증 항목 심의에 집중합니다([validated-scaling-audit](../skills/validated-scaling-audit/SKILL.md)).
 - **검증 비례 확장과 3대 운영 신호**: 생성 속도만 높이면 저품질 산출도 함께 확대되므로 ① **되돌림률(Revert Rate)** ② **근거→결정 지연 시간** ③ **기준 미달 실험의 제때 폐기율**을 추적합니다. 되돌림률이 상승하면 확장을 즉시 멈추고 누락된 검증부터 보강합니다([evolution-loop.md](./evolution-loop.md)).
+- **불변 평가 경계와 무변경 기준선(Immutable Evaluator & Baseline)**: 정량 최적화나 반복 실험에서는 평가 함수·고정 검증 데이터·핵심 회귀 테스트·의존성 경계를 불변 영역으로 잠그고(가능하면 훅·권한·CI로 강제) 에이전트 수정 범위를 최소 가변 표면으로 한정해 보상 해킹을 차단합니다. 또한 변경 전 무변경 기준선(Baseline)을 1회 선측정해 비교 기준을 고정합니다([autonomous-experiment-loop](../skills/autonomous-experiment-loop/SKILL.md)).
 
 ---
 
@@ -68,6 +69,7 @@
 ### 실전 적용 패턴
 - **위임 설계 역순 (`검증 → 종료조건 → 트리거 → 프롬프트`)**: 무엇으로 통과를 증명할지(검증)와 언제 멈출지(종료조건)를 먼저 고정한 뒤 실행 트리거와 프롬프트를 작성합니다([templates/task-contract.md](../templates/task-contract.md) 활용).
 - **격리 워크스페이스 병렬화**: 독립 모듈 작업이나 대립 리뷰는 별도 브랜치/worktree 또는 격리 서브에이전트로 병렬 실행하고 검증된 결과만 병합합니다.
+- **유계 단조 래칫과 반복 예산 정규화(Bounded Monotonic Ratchet)**: 완전 가역적인 격리 브랜치에서 정량 최적화를 반복할 때는 ① 반복당 고정 예산·조기 실패(Fast-Fail)·하드 타임아웃 ② 단순 오류(유계 재시도) vs. 근본 실패(즉시 폐기)의 크래시 2분류 ③ 검증된 개선만 선단에 유지하고 미달 시 즉시 롤백하는 단조 래칫을 적용합니다([autonomous-experiment-loop](../skills/autonomous-experiment-loop/SKILL.md)). 단, 비용 폭주와 안전 붕괴를 막기 위해 무제한 무중단 실행이나 권한 전면 해제는 금지하고 반드시 총 반복·시간·비용·실패 상한 안에서 실행합니다.
 
 ---
 
@@ -93,6 +95,7 @@
 ### 실전 적용 패턴
 - **하드 예산 게이트**: 상시 로드되는 루트 `AGENTS.md`에 줄 수·바이트·추정 토큰 상한을 두고 CI로 강제합니다([ADR-0001](./decisions/0001-keep-agents-md-minimal.md)).
 - **2회 실패 리셋 규율**: 같은 가설로 2회 연속 실패하면 실패 요약을 남기고 깨끗한 컨텍스트에서 원인을 재진단합니다.
+- **출력 리다이렉션 · 롤백 독립 원장 · 단순성 기준**: 장문 실행 로그는 파일로 리다이렉션해 고정 요약 키만 추출하고(크래시 시에만 제한된 로그 끝부분 열람), 반복 실험의 가설·결과는 VCS 롤백에 지워지지 않는 경량 원장에 분리 기록해 동일 막다른 길 재시도를 막습니다. 또한 미세 지표 이득을 위해 과도한 복잡도를 추가하는 변경은 기각하고 불변 회귀 테스트를 통과하는 코드 단순화를 우선 채택합니다([autonomous-experiment-loop](../skills/autonomous-experiment-loop/SKILL.md)).
 
 ---
 

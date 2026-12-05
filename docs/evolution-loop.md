@@ -33,7 +33,7 @@
 
 ### 3단계: 최소 수정 + 동시 가지치기 (Minimal Edit + Mandatory Pruning)
 - **1-in, 1-out 원칙**: `templates/AGENTS.md`에 문장을 추가하거나 보강할 때는 중복되거나 Layer B/C로 내릴 수 있는 기존 문장을 함께 덜어냅니다.
-- **도구 중립성 유지**: 특정 벤더·모델·인물·CLI 명령어 의존성이 핵심 자산(`templates/AGENTS.md`, `templates/task-contract.md`, `docs/principles.md`)과 지연 로딩 스킬(`skills/`)로 흘러 들어가지 않도록 주의합니다([ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./decisions/0003-validated-scaling-and-frontier-calibration.md)).
+- **도구 중립성 유지**: 특정 벤더·모델·인물·출처 고유명사·CLI 명령어 의존성이 핵심 자산(`templates/AGENTS.md`, `templates/task-contract.md`, `docs/principles.md`)과 지연 로딩 스킬(`skills/`)로 흘러 들어가지 않도록 주의합니다([ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./decisions/0003-validated-scaling-and-frontier-calibration.md), [ADR-0004](./decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md)).
 - **의도 추적성 유지**: `templates/AGENTS.md` 섹션이 바뀌면 `README.md`, `docs/principles.md`, `docs/placement-model.md`의 연결 표도 함께 동기화합니다.
 
 ### 4단계: 결정론적 회귀 검증 (Deterministic Regression Gate)

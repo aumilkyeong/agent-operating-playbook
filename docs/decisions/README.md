@@ -12,6 +12,7 @@
 | [ADR-0001](./0001-keep-agents-md-minimal.md) | 루트 `AGENTS.md`를 에세이가 아닌 최소 판단 기준으로 제한한다 | Accepted | 2026-12-03 | [templates/AGENTS.md](../../templates/AGENTS.md), [placement-model.md](../placement-model.md), [verify.py](../../scripts/verify.py) |
 | [ADR-0002](./0002-tool-neutrality-and-adapters.md) | 핵심 원리와 템플릿의 도구 중립성을 유지하고 어댑터를 분리한다 | Accepted | 2026-12-03 | [templates/AGENTS.md](../../templates/AGENTS.md), [task-contract.md](../../templates/task-contract.md), [principles.md](../principles.md), [verify.py](../../scripts/verify.py) |
 | [ADR-0003](./0003-validated-scaling-and-frontier-calibration.md) | 검증 역량 비례 확장, 기본 폐기 규율, 실패 경계 재검증을 Layer B·C로 분리한다 | Accepted | 2026-12-05 | [templates/AGENTS.md](../../templates/AGENTS.md), [task-contract.md](../../templates/task-contract.md), [evolution-loop.md](../evolution-loop.md), [validated-scaling-audit](../../skills/validated-scaling-audit/SKILL.md), [verify.py](../../scripts/verify.py) |
+| [ADR-0004](./0004-bounded-experiment-ratchet-and-immutable-eval.md) | 불변 평가 경계와 유계 단조 실험 래칫을 Layer B·C에 분리하고 무중단 실행을 기각한다 | Accepted | 2026-12-05 | [task-contract.md](../../templates/task-contract.md), [principles.md](../principles.md), [placement-model.md](../placement-model.md), [autonomous-experiment-loop](../../skills/autonomous-experiment-loop/SKILL.md), [verify.py](../../scripts/verify.py) |
 
 ---
 

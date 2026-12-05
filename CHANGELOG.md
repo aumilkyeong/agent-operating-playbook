@@ -5,6 +5,20 @@
 
 ## [Unreleased]
 
+### Added
+- **지연 로딩 스킬 (`skills/`)**
+  - [skills/autonomous-experiment-loop/SKILL.md](./skills/autonomous-experiment-loop/SKILL.md): 불변 평가 계측기·최소 가변 표면 분리, 무변경 기준선 선측정, 반복 예산·하드 타임아웃·조기 실패·크래시 2분류, 출력 리다이렉션·롤백 독립 실험 원장, 단순성 기준을 통합한 유계 단조 실험 래칫 파일럿 스킬
+- **아키텍처 결정 및 외부 출처 기록**
+  - [docs/decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md](./docs/decisions/0004-bounded-experiment-ratchet-and-immutable-eval.md): 불변 평가 경계와 유계 단조 실험 래칫의 Layer B·C 분리, Layer A 무수정 유지, 무중단 실행·권한 전면 해제 기각 결정
+  - [docs/sources/2026-12-karpathy-autoresearch.md](./docs/sources/2026-12-karpathy-autoresearch.md): 외부 1차 공개 저장소(커밋 `228791f` 직접 열람) 메타데이터, 확보·제외 범위, 반례 및 격차 추적표(원문 비복제)
+
+### Changed
+- **핵심 템플릿 및 운영 문서**
+  - [templates/task-contract.md](./templates/task-contract.md): 4절 가드레일에 불변 평가 경계 보호, 반복 탐색 경계(선택), 단일 실행 타임아웃·조기 실패(무중단 실행 금지) 항목 보강 (`templates/AGENTS.md`는 변경 없음)
+  - [docs/principles.md](./docs/principles.md), [docs/placement-model.md](./docs/placement-model.md), [docs/evolution-loop.md](./docs/evolution-loop.md), [README.md](./README.md), [skills/README.md](./skills/README.md), [docs/decisions/README.md](./docs/decisions/README.md): 불변 평가 경계, 유계 단조 래칫, 출력 리다이렉션·롤백 독립 원장, 단순성 기준 및 ADR-0004 추적성 반영
+- **결정론적 검증 게이트**
+  - [scripts/verify.py](./scripts/verify.py): 신규 필수 파일 3건 등록 및 도구·출처 중립성 게이트(Gate 3)에 출처 고유명사 패턴(`karpathy`, `autoresearch`, `nanochat`) 추가
+
 ## [0.2.0] - 2026-12-05
 
 ### Added
