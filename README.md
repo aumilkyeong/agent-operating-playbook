@@ -30,11 +30,11 @@
 
 | `templates/AGENTS.md` 섹션 | 대응 원리 | 3계층 배치 기준 | 핵심 ADR |
 | --- | --- | --- | --- |
-| [1. 독립 검증 우선](./templates/AGENTS.md) | [원리 1](./docs/principles.md#1-생성이-아닌-독립-검증-설계가-위임의-한계를-결정한다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md) |
+| [1. 독립 검증 우선](./templates/AGENTS.md) | [원리 1](./docs/principles.md#1-생성이-아닌-독립-검증-설계가-위임의-한계를-결정한다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md) |
 | [2. 격리 실행과 루프 제어](./templates/AGENTS.md) | [원리 2](./docs/principles.md#2-단일-컨텍스트의-장기-실행은-조기-종료와-목표-표류로-무너진다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md) |
 | [3. 컨텍스트 위생과 비례성](./templates/AGENTS.md) | [원리 3](./docs/principles.md#3-컨텍스트는-채울수록-강해지는-창고가-아니라-오염되는-희소-자원이다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md) |
-| [4. 1회 수정이 아닌 인프라 복리화](./templates/AGENTS.md) | [원리 4](./docs/principles.md#4-결과물pr이-아니라-에이전트의-루틴과-인프라를-고쳐야-복리가-난다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md) |
-| [5. 미지 정렬과 연산 배분](./templates/AGENTS.md) | [원리 5](./docs/principles.md#5-고연산-추론은-엣지케이스-누락을-줄일-뿐-잘못된-방향은-못-고친다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md) |
+| [4. 1회 수정이 아닌 인프라 복리화](./templates/AGENTS.md) | [원리 4](./docs/principles.md#4-결과물pr이-아니라-에이전트의-루틴과-인프라를-고쳐야-복리가-난다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md) |
+| [5. 미지 정렬과 연산 배분](./templates/AGENTS.md) | [원리 5](./docs/principles.md#5-고연산-추론은-엣지케이스-누락을-줄일-뿐-잘못된-방향은-못-고친다) | [Layer A·B·C 매핑](./docs/placement-model.md#5대-원리--3계층-배치-매핑표) | [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md) |
 
 ---
 
@@ -44,7 +44,7 @@
 
 - **Layer A — 루트 `AGENTS.md` (상시 판단 기준)**: 매 턴 행동 분기에 직접 쓰이는 짧고 고신호인 휴리스틱(`트리거 → 행동/에스컬레이션`). 엄격한 줄·바이트·토큰 예산 게이트로 관리합니다.
 - **Layer B — 결정론적 인프라 (Hooks · CI · Linter · Sandbox)**: 테스트·타입체크·속성 테스트, 포맷·린트, 시크릿 스캔, 샌드박스, 권한 분류기·Allowlist, 라이프사이클 훅, 예산 모니터링.
-- **Layer C — 지연 로딩 자산 (`skills/` · `docs/` · 하위 `AGENTS.md`)**: 도메인별 E2E 검증 절차, 진리표·리뷰 루브릭, 오케스트레이션 워크플로우, 인터뷰·블라인드스팟·이해 퀴즈 스킬, 하위 패키지 전용 지침.
+- **Layer C — 지연 로딩 자산 (`skills/` · `docs/` · 하위 `AGENTS.md`)**: 도메인별 E2E 검증 절차, 진리표·리뷰 루브릭, 오케스트레이션 워크플로우, 검증 비례 확장 감사([validated-scaling-audit](./skills/validated-scaling-audit/SKILL.md)) 및 인터뷰·블라인드스팟 스킬, 하위 패키지 전용 지침.
 
 ---
 
@@ -57,9 +57,10 @@
 | [docs/principles.md](./docs/principles.md) | 5대 범용 운영 원리 해설(근거·안티패턴·실전 적용 패턴) |
 | [docs/placement-model.md](./docs/placement-model.md) | 루트 `AGENTS.md` / 결정론적 인프라 / 지연 로딩 3계층 배치 기준 |
 | [docs/evolution-loop.md](./docs/evolution-loop.md) | Phase B 점진적 개선 루프(마찰→ADR→수정+가지치기→회귀→버저닝) |
-| [docs/decisions/README.md](./docs/decisions/README.md) | ADR 작성 규약 및 결정 인덱스 ([ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md)) |
+| [docs/decisions/README.md](./docs/decisions/README.md) | ADR 작성 규약 및 결정 인덱스 ([ADR-0001](./docs/decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./docs/decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md)) |
 | [docs/sources/2026-12-howborisusesclaudecode.md](./docs/sources/2026-12-howborisusesclaudecode.md) | 외부 참고 출처 메타데이터·수집 시점·2차 큐레이션 한계 요약 |
-| [skills/README.md](./skills/README.md) | 지연 로딩 스킬 디렉터리 규약 및 확장 가이드 |
+| [docs/sources/2026-12-addyosmani-ambition-bottleneck.md](./docs/sources/2026-12-addyosmani-ambition-bottleneck.md) | 외부 1차 에세이 메타데이터·확보 범위·반례 및 격차 추적표 |
+| [skills/README.md](./skills/README.md) | 지연 로딩 스킬 디렉터리 규약 및 스킬 목록 ([validated-scaling-audit](./skills/validated-scaling-audit/SKILL.md)) |
 | [scripts/verify.py](./scripts/verify.py) | 예산·도구 중립성·상대 링크·민감정보·로컬 경로 결정론적 검증 게이트 |
 | [.github/workflows/verify.yml](./.github/workflows/verify.yml) | Push / Pull Request 자동 검증 CI 워크플로우 |
 | [CHANGELOG.md](./CHANGELOG.md) | 버전별 변경 이력 |
@@ -85,7 +86,7 @@ python3 scripts/verify.py
 검증 항목:
 1. 필수 파일 존재 및 비어 있지 않음 확인
 2. `templates/AGENTS.md` 예산 게이트(전체 ≤ 120줄, 핵심 섹션 ≤ 80줄, UTF-8 < 24,576 bytes, 보수적 추정 토큰 < 2,000)
-3. 핵심 문서(`templates/AGENTS.md`, `templates/task-contract.md`, `docs/principles.md`) 도구 중립성 게이트
+3. 핵심 문서(`templates/AGENTS.md`, `templates/task-contract.md`, `docs/principles.md`) 및 `skills/` 마크다운 도구 중립성 게이트
 4. 저장소 전체 마크다운 상대 경로 링크 무결성
 5. 공개 배포 안전망 스캔(로컬 사용자 홈 절대경로, API 키·토큰·개인키 패턴, 개인 이메일 주소 0건)
 
@@ -93,9 +94,9 @@ python3 scripts/verify.py
 
 ## 진화 루프 (Phase B)
 
-이 플레이북은 완성된 교리가 아니라 실전 피드백으로 다듬는 살아 있는 기준선입니다. 반복되는 마찰(2회 이상)을 ADR로 기록하고, 새 지침을 넣을 때마다 낡은 규칙을 함께 가지치기하며, 검증 게이트 통과 후 시맨틱 버전으로 스냅샷을 남깁니다. 자세한 절차는 [docs/evolution-loop.md](./docs/evolution-loop.md)를 참고하세요.
+이 플레이북은 완성된 교리가 아니라 실전 피드백으로 다듬는 살아 있는 기준선입니다. 반복되는 마찰(2회 이상)을 ADR로 기록하고, 새 지침을 넣을 때마다 낡은 규칙을 함께 가지치기하며, 실패 경계 재검증과 검증 게이트 통과 후 시맨틱 버전으로 스냅샷을 남깁니다. 자세한 절차는 [docs/evolution-loop.md](./docs/evolution-loop.md)를 참고하세요.
 
 ## 출처 및 라이선스
 
-- 외부 참고 출처 메타데이터와 원문 비복제 원칙은 [docs/sources/2026-12-howborisusesclaudecode.md](./docs/sources/2026-12-howborisusesclaudecode.md)에 기록되어 있습니다.
+- 외부 참고 출처 메타데이터와 원문 비복제 원칙은 [docs/sources/2026-12-howborisusesclaudecode.md](./docs/sources/2026-12-howborisusesclaudecode.md)와 [docs/sources/2026-12-addyosmani-ambition-bottleneck.md](./docs/sources/2026-12-addyosmani-ambition-bottleneck.md)에 기록되어 있습니다.
 - 이 저장소는 [MIT License](./LICENSE)로 배포됩니다.

@@ -9,11 +9,11 @@
 
 | 원리 | `templates/AGENTS.md` 대응 섹션 | 주요 배치 계층 | 관련 결정 및 절차 |
 | --- | --- | --- | --- |
-| 원리 1 | `## 1. 독립 검증 우선` | A(판단) · B(테스트/CI) · C(E2E/진리표 루브릭) | [ADR-0001](./decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md) |
+| 원리 1 | `## 1. 독립 검증 우선` | A(판단) · B(테스트/CI) · C(E2E/진리표·확장 감사 스킬) | [ADR-0001](./decisions/0001-keep-agents-md-minimal.md), [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./decisions/0003-validated-scaling-and-frontier-calibration.md) |
 | 원리 2 | `## 2. 격리 실행과 루프 제어` | A(위임/종료 판단) · B(샌드박스/훅/분류기) · C(작업 계약/워크플로우) | [templates/task-contract.md](../templates/task-contract.md), [ADR-0001](./decisions/0001-keep-agents-md-minimal.md) |
 | 원리 3 | `## 3. 컨텍스트 위생과 비례성` | A(최소 상시 규칙) · B(예산 게이트) · C(점진적 로딩) | [ADR-0001](./decisions/0001-keep-agents-md-minimal.md), [placement-model.md](./placement-model.md) |
-| 원리 4 | `## 4. 1회 수정이 아닌 인프라 복리화` | A(환류·가지치기) · B(린트/검증 스크립트) · C(스킬/ADR) | [evolution-loop.md](./evolution-loop.md), [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md) |
-| 원리 5 | `## 5. 미지 정렬과 연산 배분` | A(미지 해명/보고) · C(인터뷰·블라인드스팟 스킬/작업 계약) | [templates/task-contract.md](../templates/task-contract.md), [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md) |
+| 원리 4 | `## 4. 1회 수정이 아닌 인프라 복리화` | A(환류·가지치기) · B(린트/검증 스크립트) · C(스킬/ADR/실패 경계) | [evolution-loop.md](./evolution-loop.md), [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./decisions/0003-validated-scaling-and-frontier-calibration.md) |
+| 원리 5 | `## 5. 미지 정렬과 연산 배분` | A(미지 해명/보고) · C(인터뷰·확장 감사 스킬/작업 계약) | [templates/task-contract.md](../templates/task-contract.md), [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md), [ADR-0003](./decisions/0003-validated-scaling-and-frontier-calibration.md) |
 
 ---
 
@@ -29,16 +29,19 @@
 ### `templates/AGENTS.md` 반영 항목
 - **증거 없는 완료 금지**: 완료 보고 전 실제 명령·테스트·실환경 확인 실행 및 종료 코드·출력 직접 확인. 미검증 영역은 명시.
 - **작성·검증 분리(Separate Author & Verifier)**: 비자명한 변경 후 별도 검증 패스(독립 검증 워커·대조 테스트·진리표/경계 사례 검토).
-- **검증 단위 모듈화(Modulize by Verifiability)**: 핵심 로직·상태·입출력(UI/외부 연동)을 독립 검증 가능한 단위로 분리.
+- **검증 단위 모듈화와 비례 확장(Modularize & Scale by Verifiability)**: 핵심 로직·상태·입출력을 독립 검증 단위로 분리하고, 위임 규모·병렬도는 자동 검증 역량에 맞춰 확장(되돌림 증가 시 확장 중단·검증 보강).
 
 ### 주요 안티패턴 (Anti-Patterns)
 - 테스트를 실행하지 않고 정적 추론만으로 "수정 완료"를 선언함.
 - 구현자가 자기 코드에 맞춘 느슨한 목(mock) 테스트만 통과시키고 실환경 계약 검증을 생략함.
 - 비즈니스 로직과 외부 I/O·UI 상태가 한 파일에 얽혀 있어 단위·속성 테스트가 불가능한 구조를 유지함.
+- 자동 검증 인프라 없이 위임 규모와 병렬 수만 키워 되돌림(revert)과 미배포 심의 대기 재고(inventory)를 누적함.
 
 ### 실전 적용 패턴
 - **진리표(Truth Table) & 속성 테스트(Property-Based Testing)**: 상태 전이나 권한·파싱 로직처럼 분기가 많은 영역은 단일 예시 대신 불변식과 경계 조합을 표로 정의해 검증합니다.
 - **독립 검증 패스**: 비자명한 구현이 끝나면 작성 컨텍스트와 분리된 검증 워커나 별도 리뷰 루브릭으로 요구사항 대비 누락·부작용을 점검합니다.
+- **위험도 × 검증 가능성 분류(Risk × Verifiability Triage)**: 백로그를 우선순위뿐 아니라 위험도와 자동 검증 가능성으로 분류해, 저위험·고검증 반복 항목은 자동 검증 루틴으로 넘기고 사람은 소수의 고위험·저검증 항목 심의에 집중합니다([validated-scaling-audit](../skills/validated-scaling-audit/SKILL.md)).
+- **검증 비례 확장과 3대 운영 신호**: 생성 속도만 높이면 저품질 산출도 함께 확대되므로 ① **되돌림률(Revert Rate)** ② **근거→결정 지연 시간** ③ **기준 미달 실험의 제때 폐기율**을 추적합니다. 되돌림률이 상승하면 확장을 즉시 멈추고 누락된 검증부터 보강합니다([evolution-loop.md](./evolution-loop.md)).
 
 ---
 
@@ -114,6 +117,7 @@
 ### 실전 적용 패턴
 - **2회 관찰 → 시스템 승격**: 1회성 우연에는 과잉 규칙화를 피하고, 2회 이상 반복된 마찰만 [docs/evolution-loop.md](./evolution-loop.md)에 따라 결정론적 게이트(Layer B) → 지연 로딩(Layer C) → 최소 판단 기준(Layer A) 순으로 검토해 반영합니다.
 - **1-in, 1-out 가지치기**: 새 상시 지침을 추가할 때는 기존 지침 중 중복되거나 인프라로 내릴 수 있는 항목을 함께 제거합니다.
+- **실패 경계 기록과 세대별 재검증(Capability Frontier Log)**: 실패한 비자명한 위임 과업은 [docs/evolution-loop.md](./evolution-loop.md#실패-경계-재검증-루틴-capability-frontier-re-testing)의 5항목 규격과 3대 원인 분류(`모호한 목표 / 누락된 검증 / 모델 한계`)로 기록하고, 모델 세대·검증 인프라 개선 시 재실행해 노후 규칙 가지치기와 대칭적으로 위임 가능 경계를 실증 교정합니다.
 
 ---
 
@@ -138,5 +142,7 @@
 
 ### 실전 적용 패턴
 - **영향도 순 미지 정렬**: 구현 전 `아키텍처 → 데이터 모델 → 외부 계약 → 운영/보안 제약` 순으로 되돌리기 비싼 미지부터 해소합니다.
+- **제약 3분류와 구계획 재검토(Constraint Triage)**: 과거 고비용 시절의 일정·절차를 그대로 압축하기 전에 ① **진짜 외부 제약**(보안 심사·외부 협의 등 선행 착수) ② **과거 관성 절차**(실험에서 생략 검증) ③ **누락된 자동 검증**(구현 전 선행 구축)을 분리합니다([validated-scaling-audit](../skills/validated-scaling-audit/SKILL.md)).
+- **학습용 구현과 유지보수용 구현 분리(Build to Learn vs. Maintain)**: 구현 비용이 회의 비용보다 낮을 때는 논쟁 대신 격리 프로토타입과 단계적 검증 깔때기로 빠르게 증거를 얻습니다([validated-scaling-audit](../skills/validated-scaling-audit/SKILL.md)). 단, 코드 생성이 싸져도 지원·보안·문서화 같은 유지보수 약속 비용은 비싸므로 학습용 실험에는 **사전 유지 기준, 기본 폐기 기한(Default Kill Date), 폭발 반경 격리**를 먼저 고정합니다([templates/task-contract.md](../templates/task-contract.md)).
 - **저비용 정렬 + 고연산 검증 2단계**: 얇은 수직 슬라이스나 인터페이스 초안으로 방향을 확정한 뒤, 본격 검증 단계에서 속성 테스트·경계 사례·대립 리뷰에 충분한 연산을 투입합니다.
 - **결정 중심 보고(Decision-First)**: [templates/task-contract.md](../templates/task-contract.md) 6절의 4항목 포맷으로 핵심 diff와 편차만 빠르게 심의하게 합니다.

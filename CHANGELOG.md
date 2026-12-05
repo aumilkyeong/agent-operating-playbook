@@ -5,6 +5,21 @@
 
 ## [Unreleased]
 
+### Added
+- **지연 로딩 스킬 (`skills/`)**
+  - [skills/validated-scaling-audit/SKILL.md](./skills/validated-scaling-audit/SKILL.md): 제약 3분류 진단, 위험도×검증 가능성 위임 분류, 학습용 구현 기본 폐기 규율, 3대 확장 신호(되돌림률·결정 지연·제때 폐기율) 및 실패 경계 기록 감사 파일럿 스킬
+- **아키텍처 결정 및 외부 출처 기록**
+  - [docs/decisions/0003-validated-scaling-and-frontier-calibration.md](./docs/decisions/0003-validated-scaling-and-frontier-calibration.md): 검증 역량 비례 확장, 기본 폐기 규율, 실패 경계 재검증의 Layer B·C 분리 결정
+  - [docs/sources/2026-12-addyosmani-ambition-bottleneck.md](./docs/sources/2026-12-addyosmani-ambition-bottleneck.md): 외부 1차 에세이 메타데이터, 이미지 미열람 한계, 반례 및 격차 추적표(원문 비복제)
+
+### Changed
+- **핵심 템플릿 및 운영 문서**
+  - [templates/AGENTS.md](./templates/AGENTS.md): `## 1`에 자동 검증 역량 비례 확장 기준을 1-in, 1-out 가지치기 규율로 압축 반영(줄 수·토큰 증가 없음)
+  - [templates/task-contract.md](./templates/task-contract.md): 작업 성격(유지보수용 vs. 학습·실험용), 제약 3분류, 학습·실험용 기본 폐기 규율(사전 유지 기준·기본 폐기 기한·폭발 반경 격리), 실패 경계 기록 후보 항목 추가
+  - [docs/principles.md](./docs/principles.md), [docs/placement-model.md](./docs/placement-model.md), [docs/evolution-loop.md](./docs/evolution-loop.md): 위험도×검증 가능성 분류, 3대 확장 운영 신호, 제약 3분류, 학습용 구현 분리, 실패 경계 재검증 루틴 반영
+- **결정론적 검증 게이트**
+  - [scripts/verify.py](./scripts/verify.py): 신규 필수 파일 등록 및 도구 중립성 게이트(Gate 3)를 `skills/` 하위 마크다운 전체와 신규 출처 저자명 패턴까지 확장
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

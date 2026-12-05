@@ -5,7 +5,7 @@ Uses Python 3 standard library only.
 Gates:
   1. Required blueprint files exist and are non-empty.
   2. templates/AGENTS.md budget gate (lines, core section lines, bytes, estimated tokens).
-  3. Tool-neutrality gate on core templates and principles.
+  3. Tool-neutrality gate on core templates, principles, and skills markdown.
   4. Markdown relative link integrity across the repository.
   5. Public-repo safety scan (local user paths, API keys/tokens/private keys, personal emails).
 """
@@ -32,8 +32,11 @@ REQUIRED_FILES = [
     "docs/decisions/README.md",
     "docs/decisions/0001-keep-agents-md-minimal.md",
     "docs/decisions/0002-tool-neutrality-and-adapters.md",
+    "docs/decisions/0003-validated-scaling-and-frontier-calibration.md",
     "docs/sources/2026-12-howborisusesclaudecode.md",
+    "docs/sources/2026-12-addyosmani-ambition-bottleneck.md",
     "skills/README.md",
+    "skills/validated-scaling-audit/SKILL.md",
     "scripts/verify.py",
     ".github/workflows/verify.yml",
 ]
@@ -44,7 +47,8 @@ MAX_CORE_LINES = 80
 MAX_UTF8_BYTES = 24_576
 MAX_EST_TOKENS = 2_000
 
-# Gate 3: Tool-neutrality targets (docs/sources/ and docs/decisions/ are explicitly excluded)
+# Gate 3: Tool-neutrality allowlist (checks core templates, principles, and all markdown files under skills/;
+# docs/sources/ and docs/decisions/ are explicitly excluded for factual provenance).
 NEUTRALITY_TARGET_FILES = [
     "templates/AGENTS.md",
     "templates/task-contract.md",
@@ -55,7 +59,7 @@ NEUTRALITY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "vendor/model/person term",
         re.compile(
-            r"\b(?:claude|codex|opus|fable|sonnet|gemini|anthropic|boris)\b",
+            r"\b(?:claude|codex|opus|fable|sonnet|gemini|anthropic|boris|cherny|addy|osmani|addyosmani)\b",
             re.IGNORECASE,
         ),
     ),
@@ -193,7 +197,15 @@ def check_agents_budget(root: Path) -> tuple[bool, str, list[str]]:
 
 def check_tool_neutrality(root: Path) -> tuple[bool, str, list[str]]:
     errors: list[str] = []
-    for rel in NEUTRALITY_TARGET_FILES:
+    skill_md_files = sorted(
+        p.relative_to(root).as_posix()
+        for p in iter_repo_files(root)
+        if p.suffix.lower() == ".md" and p.relative_to(root).parts[:1] == ("skills",)
+    )
+    targets = list(NEUTRALITY_TARGET_FILES) + [
+        rel for rel in skill_md_files if rel not in NEUTRALITY_TARGET_FILES
+    ]
+    for rel in targets:
         path = root / rel
         if not path.is_file():
             errors.append(f"missing neutrality target: {rel}")
@@ -203,7 +215,7 @@ def check_tool_neutrality(root: Path) -> tuple[bool, str, list[str]]:
             for label, pattern in NEUTRALITY_PATTERNS:
                 for match in pattern.finditer(line):
                     errors.append(f"{rel}:{lineno}: disallowed {label} '{match.group(0)}'")
-    detail = f"checked {len(NEUTRALITY_TARGET_FILES)} core files, {len(errors)} violation(s)"
+    detail = f"checked {len(targets)} core/skill files, {len(errors)} violation(s)"
     return (len(errors) == 0, detail, errors)
 
 

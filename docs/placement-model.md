@@ -3,7 +3,7 @@
 에이전트 운영 지침을 한 파일에 모두 적으면 컨텍스트가 오염되고, 반대로 모든 규칙을 프롬프트 설득에만 맡기면 안전과 일관성이 무너집니다.
 이 문서는 새로운 지침·절차·자동화 자산을 **어느 계층에 배치할지 결정하는 기준**을 정의합니다.
 
-관련 문서: [templates/AGENTS.md](../templates/AGENTS.md) · [docs/principles.md](./principles.md) · [ADR-0001](./decisions/0001-keep-agents-md-minimal.md) · [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md)
+관련 문서: [templates/AGENTS.md](../templates/AGENTS.md) · [docs/principles.md](./principles.md) · [ADR-0001](./decisions/0001-keep-agents-md-minimal.md) · [ADR-0002](./decisions/0002-tool-neutrality-and-adapters.md) · [ADR-0003](./decisions/0003-validated-scaling-and-frontier-calibration.md)
 
 ---
 
@@ -39,7 +39,7 @@
   - 도메인별 상세 E2E 검증 절차 및 배포 런북
   - 진리표(Truth Table)·리뷰 루브릭(`REVIEW.md`)·체크리스트
   - 멀티 에이전트 오케스트레이션 워크플로우 및 주기적 유지보수 루틴 템플릿
-  - 사전 미지 인터뷰·블라인드스팟 점검·이해 퀴즈 스킬([skills/README.md](../skills/README.md))
+  - 검증 비례 확장·실험 폐기 감사([validated-scaling-audit](../skills/validated-scaling-audit/SKILL.md)) 및 사전 미지 인터뷰·블라인드스팟 점검·이해 퀴즈 스킬([skills/README.md](../skills/README.md))
   - 비자명한 작업 계약 양식([templates/task-contract.md](../templates/task-contract.md))
   - 모노레포 하위 패키지별 중첩(nested) `AGENTS.md`
 
@@ -65,11 +65,11 @@
 
 | 원리 / `AGENTS.md` 섹션 | Layer A — 루트 `AGENTS.md` (상시 판단 기준) | Layer B — 결정론적 인프라 (Hooks · CI · Linter · Sandbox) | Layer C — 지연 로딩 (`skills/` · `docs/` · 하위 `AGENTS.md`) |
 | --- | --- | --- | --- |
-| **1. 독립 검증 우선** | 증거 없는 완료 금지, 작성·검증 분리, 검증 단위 모듈화 판단 | 테스트·타입체크·속성 테스트·CI 검증 게이트(`verify.py` 등) | 도메인 E2E 검증 런북, 진리표·리뷰 루브릭(`REVIEW.md`), 대립 검증 스킬 |
+| **1. 독립 검증 우선** | 증거 없는 완료 금지, 작성·검증 분리, 검증 단위 모듈화 및 비례 확장 판단 | 테스트·타입체크·속성 테스트·CI 검증 게이트(`verify.py` 등), 되돌림률 추적 | 도메인 E2E 검증 런북, 진리표·리뷰 루브릭(`REVIEW.md`), 위험도×검증 가능성 분류([validated-scaling-audit](../skills/validated-scaling-audit/SKILL.md)) |
 | **2. 격리 실행과 루프 제어** | 격리 위임 기준, 유계 루프/조기 종료 방지, 미신뢰 입력·승인 경계 판단 | 파일·네트워크 샌드박스, 권한 분류기·Allowlist, 라이프사이클 훅, 시크릿 스캔 | [task-contract.md](../templates/task-contract.md), 오케스트레이션 워크플로우·유지보수 루틴 템플릿 |
 | **3. 컨텍스트 위생과 비례성** | 점진적 로딩, 판단 기준·비례성 우선, 2회 실패 시 오염 차단 | 루트 `AGENTS.md` 줄·바이트·토큰 예산 게이트, 컨텍스트 상한 모니터링 | [skills/README.md](../skills/README.md) 하위 스킬, 상세 설계 문서(`docs/`), 패키지별 하위 `AGENTS.md` |
-| **4. 1회 수정이 아닌 인프라 복리화** | 2회 반복 결함의 시스템 환류 + 동시 가지치기, SSOT·관리 파일 보호 | SSOT 생성·동기화 검증 스크립트, 린트·회귀 테스트 자동 승격 | [evolution-loop.md](./evolution-loop.md), [ADR 아카이브](./decisions/README.md), 주기적 가지치기 루틴 스킬 |
-| **5. 미지 정렬과 연산 배분** | 선(先) 미지 해명, 방향 정렬 후 검증 집중, 핵심 경계 중심 보고 | (필요 시) 고위험 경로 변경 감지 CI 라벨/승인 게이트 | 사전 미지 인터뷰 스킬, 블라인드스팟 점검·이해 퀴즈 스킬, [task-contract.md](../templates/task-contract.md) |
+| **4. 1회 수정이 아닌 인프라 복리화** | 2회 반복 결함의 시스템 환류 + 동시 가지치기, SSOT·관리 파일 보호 | SSOT 생성·동기화 검증 스크립트, 린트·회귀 테스트 자동 승격, `skills/` 도구 중립성 게이트 | [evolution-loop.md](./evolution-loop.md)(가지치기 + 실패 경계 재검증), [ADR 아카이브](./decisions/README.md) |
+| **5. 미지 정렬과 연산 배분** | 선(先) 미지 해명, 방향 정렬 후 검증 집중, 핵심 경계 중심 보고 | (필요 시) 고위험 경로 변경 감지 CI 라벨/승인 게이트 | 사전 미지 인터뷰 스킬, 제약 3분류·학습용 실험 폐기 규율([task-contract.md](../templates/task-contract.md), [validated-scaling-audit](../skills/validated-scaling-audit/SKILL.md)) |
 
 ---
 
