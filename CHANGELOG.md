@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-05
+
 ### Added
 - **지연 로딩 스킬 (`skills/`)**
   - [skills/autonomous-experiment-loop/SKILL.md](./skills/autonomous-experiment-loop/SKILL.md): 불변 평가 계측기·최소 가변 표면 분리, 무변경 기준선 선측정, 반복 예산·하드 타임아웃·조기 실패·크래시 2분류, 출력 리다이렉션·롤백 독립 실험 원장, 단순성 기준을 통합한 유계 단조 실험 래칫 파일럿 스킬
