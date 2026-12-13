@@ -1,7 +1,7 @@
 # Architecture Decision Records (ADR)
 
 이 디렉터리는 `agent-operating-playbook`의 핵심 설계 선택과 트레이드오프를 기록합니다.
-원리·예산·배치 경계·도구 중립성 등 되돌리기 어렵거나 운영 철학에 영향을 주는 결정은 반드시 ADR로 남겨 의도 추적성을 유지합니다.
+원리·예산·배치 경계·도구 중립성·실증 거버넌스 등 되돌리기 어렵거나 운영 철학에 영향을 주는 결정은 반드시 ADR로 남겨 의도 추적성을 유지합니다.
 
 ---
 
@@ -9,10 +9,12 @@
 
 | ID | 제목 | 상태 | 일자 | 주요 연결 자산 |
 | --- | --- | --- | --- | --- |
-| [ADR-0001](./0001-keep-agents-md-minimal.md) | 루트 `AGENTS.md`를 에세이가 아닌 최소 판단 기준으로 제한한다 | Accepted | 2026-12-03 | [templates/AGENTS.md](../../templates/AGENTS.md), [placement-model.md](../placement-model.md), [verify.py](../../scripts/verify.py) |
-| [ADR-0002](./0002-tool-neutrality-and-adapters.md) | 핵심 원리와 템플릿의 도구 중립성을 유지하고 어댑터를 분리한다 | Accepted | 2026-12-03 | [templates/AGENTS.md](../../templates/AGENTS.md), [task-contract.md](../../templates/task-contract.md), [principles.md](../principles.md), [verify.py](../../scripts/verify.py) |
-| [ADR-0003](./0003-validated-scaling-and-frontier-calibration.md) | 검증 역량 비례 확장, 기본 폐기 규율, 실패 경계 재검증을 Layer B·C로 분리한다 | Accepted | 2026-12-05 | [templates/AGENTS.md](../../templates/AGENTS.md), [task-contract.md](../../templates/task-contract.md), [evolution-loop.md](../evolution-loop.md), [validated-scaling-audit](../../skills/validated-scaling-audit/SKILL.md), [verify.py](../../scripts/verify.py) |
-| [ADR-0004](./0004-bounded-experiment-ratchet-and-immutable-eval.md) | 불변 평가 경계와 유계 단조 실험 래칫을 Layer B·C에 분리하고 무중단 실행을 기각한다 | Accepted | 2026-12-05 | [task-contract.md](../../templates/task-contract.md), [principles.md](../principles.md), [placement-model.md](../placement-model.md), [autonomous-experiment-loop](../../skills/autonomous-experiment-loop/SKILL.md), [verify.py](../../scripts/verify.py) |
+| [ADR-0001](./0001-keep-agents-md-minimal.md) | 루트 `AGENTS.md`를 에세이가 아닌 최소 판단 기준으로 제한한다 | Accepted (Amended by ADR-0005) | 2026-12-03 | [templates/AGENTS.md](../../templates/AGENTS.md), [placement-model.md](../placement-model.md), [verify.py](../../scripts/verify.py) |
+| [ADR-0002](./0002-tool-neutrality-and-adapters.md) | 핵심 원리와 템플릿의 도구 중립성을 유지하고 어댑터를 분리한다 | Accepted (Amended by ADR-0005, ADR-0006) | 2026-12-03 | [templates/AGENTS.md](../../templates/AGENTS.md), [task-contract.md](../../templates/task-contract.md), [principles.md](../principles.md), [verify.py](../../scripts/verify.py) |
+| [ADR-0003](./0003-validated-scaling-and-frontier-calibration.md) | 검증 역량 비례 확장, 기본 폐기 규율, 실패 경계 재검증을 Layer B·C로 분리한다 | Superseded by ADR-0005 | 2026-12-05 | [ADR-0005](./0005-v1-universal-ambition-architecture.md), [validated-scaling-audit](../../skills/validated-scaling-audit/SKILL.md) |
+| [ADR-0004](./0004-bounded-experiment-ratchet-and-immutable-eval.md) | 불변 평가 경계와 유계 단조 실험 래칫을 Layer B·C에 분리하고 무중단 실행을 기각한다 | Superseded by ADR-0005 | 2026-12-05 | [ADR-0005](./0005-v1-universal-ambition-architecture.md), [bounded-experiment-ratchet](../../skills/bounded-experiment-ratchet/SKILL.md) |
+| [ADR-0005](./0005-v1-universal-ambition-architecture.md) | v1.0.0 범용 프론티어 에이전트 6대 원리·이원 Layer B·6개 직교 스킬로 백지 재설계한다 | Accepted | 2026-12-13 | [templates/AGENTS.md](../../templates/AGENTS.md), [principles.md](../principles.md), [placement-model.md](../placement-model.md), [skills/README.md](../../skills/README.md) |
+| [ADR-0006](./0006-empirical-pilot-and-elasticity-governance.md) | 통제된 A/B 실증 승격, 탄력성 교정 및 6대 결정론적 검증 게이트를 강제한다 | Accepted | 2026-12-13 | [evolution-loop.md](../evolution-loop.md), [capability-frontier.md](../../templates/capability-frontier.md), [tailwind-frontier-audit](../../skills/tailwind-frontier-audit/SKILL.md), [verify.py](../../scripts/verify.py) |
 
 ---
 
@@ -22,9 +24,10 @@
 2. **상태 생명주기**:
    - `Proposed`: 검토 중인 제안
    - `Accepted`: 승인되어 현재 기준선으로 적용 중
-   - `Superseded by ADR-XXXX`: 후속 ADR로 대체됨(기존 파일은 삭제하지 않고 상태와 링크만 갱신)
+   - `Accepted (Amended by ADR-XXXX)`: 핵심 결정은 유지하되 후속 ADR에 의해 범위·세부가 확장·개정됨
+   - `Superseded by ADR-XXXX`: 후속 ADR로 대체됨(기존 파일은 삭제하지 않고 상태·대체 링크 및 파손 역사 링크만 정비)
    - `Deprecated`: 배경 조건 소멸로 폐기됨
-3. **검증 범위 유의**: ADR은 역사적 맥락과 출처 근거를 사실대로 기록하기 위해 `scripts/verify.py`의 도구 중립성 검사 제외 범위에 포함됩니다. 단, 민감정보·로컬 경로·상대 링크 무결성 검사는 동일하게 적용됩니다.
+3. **자동 검증 규율**: ADR은 사실적 출처 추적을 위해 Gate 3(도구 중립성) 제외 범위에 포함되지만, Gate 4(상대 링크·GFM 앵커), Gate 5(안전 스캔), Gate 6(본 인덱스 등재 및 `상태(Status)` 열 동기화)는 엄격히 적용됩니다.
 
 ---
 
@@ -33,7 +36,7 @@
 ```markdown
 # ADR-NNNN: <결정 제목 — 동사형 명제>
 
-- **상태(Status)**: Proposed | Accepted | Superseded by ADR-XXXX | Deprecated
+- **상태(Status)**: Proposed | Accepted | Accepted (Amended by ADR-XXXX) | Superseded by ADR-XXXX | Deprecated
 - **일자(Date)**: YYYY-MM-DD
 - **관련 원리 / 자산**: <상대 경로 링크>
 

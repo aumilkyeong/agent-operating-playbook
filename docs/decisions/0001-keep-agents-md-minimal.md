@@ -1,8 +1,10 @@
 # ADR-0001: 루트 `AGENTS.md`를 에세이가 아닌 최소 판단 기준으로 제한한다
 
-- **상태(Status)**: Accepted
+- **상태(Status)**: Accepted (Amended by ADR-0005)
 - **일자(Date)**: 2026-12-03
-- **관련 원리 / 자산**: [templates/AGENTS.md](../../templates/AGENTS.md) · [docs/principles.md](../principles.md) · [docs/placement-model.md](../placement-model.md) · [scripts/verify.py](../../scripts/verify.py) · [외부 출처 기록](../sources/2026-12-howborisusesclaudecode.md)
+- **관련 원리 / 자산**: [templates/AGENTS.md](../../templates/AGENTS.md) · [docs/principles.md](../principles.md) · [docs/placement-model.md](../placement-model.md) · [scripts/verify.py](../../scripts/verify.py) · [외부 출처 기록](../sources/2026-12-howborisusesclaudecode.md) · [ADR-0005](./0005-v1-universal-ambition-architecture.md)
+
+> **v1.0.0 개정 주석 ([ADR-0005](./0005-v1-universal-ambition-architecture.md))**: 하드 예산 상한(`≤120줄`, 핵심 `≤80줄`, `<24KB`, `<2,000 est_tokens`)과 최소 상시 기준 원칙은 그대로 유지합니다. v1.0.0에서는 대상 범위를 범용 프론티어 에이전트로, 포인터를 3줄→4줄(`목적 · 원시 접근권 · 외부 검증기 · 지연 참조`)로, 핵심 섹션을 5개→6개(100% Tailwind 전용)로 확장 개정했습니다.
 
 ---
 

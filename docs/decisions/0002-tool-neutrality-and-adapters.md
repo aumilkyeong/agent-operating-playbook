@@ -1,8 +1,10 @@
 # ADR-0002: 핵심 원리와 템플릿의 도구 중립성을 유지하고 어댑터를 분리한다
 
-- **상태(Status)**: Accepted
+- **상태(Status)**: Accepted (Amended by ADR-0005, ADR-0006)
 - **일자(Date)**: 2026-12-03
-- **관련 원리 / 자산**: [templates/AGENTS.md](../../templates/AGENTS.md) · [templates/task-contract.md](../../templates/task-contract.md) · [docs/principles.md](../principles.md) · [docs/placement-model.md](../placement-model.md) · [scripts/verify.py](../../scripts/verify.py) · [외부 출처 기록](../sources/2026-12-howborisusesclaudecode.md)
+- **관련 원리 / 자산**: [templates/AGENTS.md](../../templates/AGENTS.md) · [templates/task-contract.md](../../templates/task-contract.md) · [docs/principles.md](../principles.md) · [docs/placement-model.md](../placement-model.md) · [scripts/verify.py](../../scripts/verify.py) · [외부 출처 기록](../sources/2026-12-howborisusesclaudecode.md) · [ADR-0005](./0005-v1-universal-ambition-architecture.md) · [ADR-0006](./0006-empirical-pilot-and-elasticity-governance.md)
+
+> **v1.0.0 개정 주석 ([ADR-0005](./0005-v1-universal-ambition-architecture.md), [ADR-0006](./0006-empirical-pilot-and-elasticity-governance.md))**: 도구 중립성 및 어댑터 분리 원칙은 그대로 유지하되, Gate 3 자동 검사 범위를 `templates/*.md`, `docs/principles.md`, `docs/placement-model.md`, `docs/evolution-loop.md`, `skills/**/*.md` 전체로 확대하고 ASCII 전용 단어 경계 정규식으로 한글 조사 결합 미탐을 제거했습니다.
 
 ---
 
@@ -28,7 +30,7 @@ AI 코딩 에이전트 생태계에서는 CLI 도구(예: Claude Code, Codex CLI
 3. **사실적 출처·배경 문서의 명시적 분리**:
    - 외부 참고 출처 기록([docs/sources/](../sources/2026-12-howborisusesclaudecode.md))과 의사결정 배경을 기록하는 ADR(`docs/decisions/`)은 사실적 출처 추적을 위해 도구 중립성 게이트의 명시적 제외 범위로 둔다.
 4. **도구별 어댑터 계층 분리(Future Extension)**:
-   - 향후 특정 에이전트 CLI나 IDE에 특화된 훅·설정·명령 매핑이 필요해지더라도 핵심 템플릿을 수정하지 않고 별도 어댑터 계층(예: 프로젝트별 얇은 어댑터 또는 향후 `adapters/` 디렉터리)으로 분리해 SSOT([원리 4](../principles.md#4-결과물pr이-아니라-에이전트의-루틴과-인프라를-고쳐야-복리가-난다))를 보존한다.
+   - 향후 특정 에이전트 CLI나 IDE에 특화된 훅·설정·명령 매핑이 필요해지더라도 핵심 템플릿을 수정하지 않고 별도 어댑터 계층(예: 프로젝트별 얇은 어댑터 또는 향후 `adapters/` 디렉터리)으로 분리해 SSOT([docs/principles.md](../principles.md#6-모델-결함-보완이-아니라-모델-진화-순풍-아키텍처에-투자한다) — v0.1 원리 4 승계)를 보존한다.
 
 ---
 

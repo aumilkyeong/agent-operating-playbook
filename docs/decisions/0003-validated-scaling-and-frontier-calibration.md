@@ -1,8 +1,10 @@
 # ADR-0003: 검증 역량 비례 확장, 기본 폐기 규율, 실패 경계 재검증을 Layer B·C로 분리한다
 
-- **상태(Status)**: Accepted
+- **상태(Status)**: Superseded by ADR-0005
 - **일자(Date)**: 2026-12-05
-- **관련 원리 / 자산**: [ADR-0001](./0001-keep-agents-md-minimal.md) · [ADR-0002](./0002-tool-neutrality-and-adapters.md) · [templates/AGENTS.md](../../templates/AGENTS.md) · [templates/task-contract.md](../../templates/task-contract.md) · [docs/principles.md](../principles.md) · [docs/placement-model.md](../placement-model.md) · [docs/evolution-loop.md](../evolution-loop.md) · [skills/validated-scaling-audit/SKILL.md](../../skills/validated-scaling-audit/SKILL.md) · [scripts/verify.py](../../scripts/verify.py) · [외부 출처 기록](../sources/2026-12-addyosmani-ambition-bottleneck.md)
+- **관련 원리 / 자산**: [ADR-0001](./0001-keep-agents-md-minimal.md) · [ADR-0002](./0002-tool-neutrality-and-adapters.md) · [ADR-0005](./0005-v1-universal-ambition-architecture.md) · [templates/AGENTS.md](../../templates/AGENTS.md) · [templates/task-contract.md](../../templates/task-contract.md) · [docs/principles.md](../principles.md) · [docs/placement-model.md](../placement-model.md) · [docs/evolution-loop.md](../evolution-loop.md) · [skills/validated-scaling-audit/SKILL.md](../../skills/validated-scaling-audit/SKILL.md) · [scripts/verify.py](../../scripts/verify.py) · [외부 출처 기록](../sources/2026-12-addyosmani-ambition-bottleneck.md)
+
+> **대체 안내**: 본 ADR의 핵심 불변식(위험도×검증 4사분면, 제약 분류·단축 진단, 3대 확장 신호, 기본 폐기 규율, 실패 경계 재검증)은 v1.0.0 백지 재설계([ADR-0005](./0005-v1-universal-ambition-architecture.md), [ADR-0006](./0006-empirical-pilot-and-elasticity-governance.md))로 통합·승계되었습니다.
 
 ---
 
